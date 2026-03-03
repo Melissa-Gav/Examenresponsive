@@ -1,0 +1,100 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.container{
+    width:100vw;
+    height:100vh;
+    display:grid;
+    gap:10px;
+    padding:10px;
+
+    grid-template-areas:
+    "header header header header header"
+    "sidebar l1 content content nav"
+    "sidebar l2 content content nav"
+    "sidebar content2 content2 r1 nav"
+    "sidebar content2 content2 r2 nav"
+    "footer footer footer footer footer";
+
+    grid-template-rows:auto 1fr 1fr 1fr 1fr auto;
+    grid-template-columns: auto 1fr 2fr 1fr auto;
+}
+
+.container div{
+    border:2px solid #444;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#eee;
+
+}
+
+.header{
+    grid-area: header;
+}
+
+.sidebar{
+    grid-area: sidebar;
+}
+
+.l1{
+    grid-area: l1;
+}
+
+.l2{
+    grid-area: l2;
+}
+
+.content{
+    grid-area: content;
+}
+
+.nav{
+    grid-area: nav;
+}
+
+.r1{
+    grid-area: r1;
+}
+
+.r2{
+    grid-area: r2;
+}
+
+.content2{
+    grid-area: content2;
+}
+
+.footer{
+    grid-area: footer;
+}
+
+@media(max-width: 480px){
+    .container{
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto 1fr auto auto auto;
+        grid-template-areas: 
+            "header header"
+            "l1 r1"
+            "content content2"
+            "sidebar r2"
+            "l2 nav"
+            "footer footer";
+    }
+}
+
+@media(min-width: 481px) and (max-width: 1279px) and (orientation: portrait) {
+    .container{
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 1fr 1fr auto auto auto;
+        grid-template-areas: 
+            "header header"
+            "sidebar content2"
+            "content nav"
+            "l1 r1"
+            "l2 r2"
+            "footer footer";
+    }
+}
